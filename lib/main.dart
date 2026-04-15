@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'tutorial_11_1.dart';
 
 void main() {
   runApp(const MyApp());
@@ -69,7 +70,7 @@ class _MyHomePageState extends State<MyHomePage> {
                           letterSpacing: 0.25)
                         ),
                         Text(
-                          "2311102259 - Maulisa Elvita Sari", // <-- Identitas sudah disesuaikan
+                          "2311102259 - Maulisa Elvita Sari", // <-- Identitas
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w500,
@@ -79,7 +80,6 @@ class _MyHomePageState extends State<MyHomePage> {
                     ),
                     const CircleAvatar(
                       radius: 20,
-                      // backgroundImage: AssetImage('assets/profpic.png'),
                     ),
                   ],
                 )
@@ -168,8 +168,27 @@ class _MyHomePageState extends State<MyHomePage> {
                     );
                   }
                 ),
-              )
-            ]
+              ), // <-- Kurung untuk Container ListView
+
+              // --- TOMBOL NAVIGASI MENUJU TUTORIAL 11-1 ---
+              Container(
+                margin: const EdgeInsets.symmetric(vertical: 20),
+                child: InkWell(
+                  child: const Text('Go to Tutorial 11-1', style: TextStyle(
+                    color: Colors.indigo,
+                    fontSize: 26,
+                    fontWeight: FontWeight.bold,
+                  )),
+                  onTap: () {
+                    // Navigasi pindah ke halaman tutorial_11_1
+                    Navigator.push(context, MaterialPageRoute(
+                      builder: (context) => const MyApp11_1()
+                    ));
+                  }
+                )
+              ),
+
+            ] // <-- INI BARU PENUTUP MILIK CHILDREN COLUMN UTAMA
           )
         )
       )
